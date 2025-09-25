@@ -28,9 +28,7 @@ class CategoryController extends Controller
     public function store(CategoryStoreRequest $request)
     {
         $category = Category::create($request->validated());
-
-        //$request->session()->flash('category.id', $category->id);
-
+        session()->flash('success', 'Registro creado exitosamente');
         return redirect()->route('categories.index');
     }
 
@@ -44,16 +42,14 @@ class CategoryController extends Controller
     public function update(CategoryUpdateRequest $request, Category $category)
     {
         $category->update($request->validated());
-
-        //$request->session()->flash('category.id', $category->id);
-
+        session()->flash('success', 'Registro modificado exitosamente');
         return redirect()->route('categories.index');
     }
 
-    public function destroy(Request $request, Category $category)
+    public function destroy(Category $category)
     {
         $category->delete();
-
+        session()->flash('success', 'Registro eliminado exitosamente');
         return redirect()->route('categories.index');
     }
 }
